@@ -6,9 +6,8 @@
 TMUX="/opt/homebrew/bin/tmux"
 
 PIT_DIR="$HOME/src/bonfire-pit"
-WOOD_DIR="$HOME/src/firewood-rack"
-KINDLE_DIR="$HOME/src/bonfire-kindle"
-FEDERAL_DIR="$HOME/src/bonfire-pit-federal"
+MATCHBOOK_DIR="$HOME/src/matchbook"
+FIREWOOD_DIR="$HOME/src/firewood-rack"
 TEMP_DIR="$HOME/temp"
 
 # Clean up orphaned nvim processes from previous sessions
@@ -57,32 +56,29 @@ $TMUX select-window -t rails:1
 
 # =============================================================================
 # Session 2: local
-# 6 windows: terminal, scratch files, then nvim for each project
+# 4 windows: scratch files, then project editors
 # =============================================================================
 ensure_fresh_session "local"
 
-# Window 1: terminal at home
-$TMUX new-session -d -s local -c "$HOME" -n "terminal"
+# Window 1: scratch files
+$TMUX new-session -d -s local -c "$TEMP_DIR" -n "Scratch"
+$TMUX set-option -w -t local:1 automatic-rename off
+$TMUX send-keys -t local:1 "nvim scratch.sql scratch.rb" Enter
 
-# Window 2: scratch files
-$TMUX new-window -t local -c "$TEMP_DIR" -n "scratch"
-$TMUX send-keys -t local:2 "nvim scratch.sql scratch.rb" Enter
+# Window 2: Matchbook
+$TMUX new-window -t local -c "$MATCHBOOK_DIR" -n "Matchbook"
+$TMUX set-option -w -t local:2 automatic-rename off
+$TMUX send-keys -t local:2 "nvim" Enter
 
-# Window 3: bonfire-pit
-$TMUX new-window -t local -c "$PIT_DIR" -n "pit"
+# Window 3: Bonfire Pit
+$TMUX new-window -t local -c "$PIT_DIR" -n "Bonfire Pit"
+$TMUX set-option -w -t local:3 automatic-rename off
 $TMUX send-keys -t local:3 "nvim" Enter
 
-# Window 4: firewood-rack
-$TMUX new-window -t local -c "$WOOD_DIR" -n "wood"
+# Window 4: Firewood Rack
+$TMUX new-window -t local -c "$FIREWOOD_DIR" -n "Firewood Rack"
+$TMUX set-option -w -t local:4 automatic-rename off
 $TMUX send-keys -t local:4 "nvim" Enter
-
-# Window 5: bonfire-kindle
-$TMUX new-window -t local -c "$KINDLE_DIR" -n "kindle"
-$TMUX send-keys -t local:5 "nvim" Enter
-
-# Window 6: bonfire-pit-federal
-$TMUX new-window -t local -c "$FEDERAL_DIR" -n "federal"
-$TMUX send-keys -t local:6 "nvim" Enter
 
 # Select first window
 $TMUX select-window -t local:1

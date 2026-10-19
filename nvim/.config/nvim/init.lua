@@ -192,6 +192,18 @@ vim.keymap.set('n', '<leader>dx', '<Cmd>DiffviewClose<CR>')
 vim.keymap.set('n', '<leader>db', '<Cmd>DiffviewOpen main...HEAD<CR>')
 vim.keymap.set('n', '<leader>dc', '<Cmd>DiffviewOpen HEAD^!<CR>')
 
+vim.api.nvim_create_user_command('Do', function(options)
+  if options.args == '' then
+    vim.cmd('DiffviewOpen')
+  else
+    vim.cmd('DiffviewOpen ' .. options.args .. '^!')
+  end
+end, {
+  desc = 'Open pending changes or one commit in Diffview',
+  force = true,
+  nargs = '?',
+})
+
 local harpoon = require('harpoon')
 harpoon:setup({})
 
@@ -240,4 +252,3 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
     end
   end,
 })
-

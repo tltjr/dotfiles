@@ -8,7 +8,7 @@ launch /opt/homebrew/bin/fish -l -C "/Users/Tom.Thornton/dotfiles/scripts/tmux-b
 # Tab 2: local - attach to tmux (bootstrap runs in tab 1)
 new_tab local
 cd ~
-launch /opt/homebrew/bin/fish -l -C "sleep 3; tmux attach-session -t local"
+launch /Users/Tom.Thornton/dotfiles/scripts/tmux-attach-wait.sh local
 
 # Tab 3: k8s - fish shell (user can manually run k8s-tmux)
 new_tab k8s
