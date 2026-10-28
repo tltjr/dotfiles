@@ -3,16 +3,16 @@
 # export HOMEBREW_REPOSITORY="/opt/homebrew";
 
 set PATH /opt/homebrew/bin $PATH
-set PATH /Users/thosbeans/.cargo/bin $PATH
-set PATH /Users/thosbeans/go/bin $PATH
-set PATH /Users/thosbeans/bin $PATH
-set PATH /Users/thosbeans/Library/Python/3.9/bin $PATH
-set PATH /Users/thosbeans/src/rubocop-next/exe/ $PATH
-set PATH /Users/thosbeans/.rbenv/bin $PATH
-set PATH /Users/thosbeans/go/bin $PATH
-set PATH /Users/thosbeans/bin/pgFormatter-5.5 $PATH
+set PATH /Users/thornton/.cargo/bin $PATH
+set PATH /Users/thornton/go/bin $PATH
+set PATH /Users/thornton/bin $PATH
+set PATH /Users/thornton/Library/Python/3.9/bin $PATH
+set PATH /Users/thornton/src/rubocop-next/exe/ $PATH
+set PATH /Users/thornton/.rbenv/bin $PATH
+set PATH /Users/thornton/go/bin $PATH
+set PATH /Users/thornton/bin/pgFormatter-5.5 $PATH
 
-set RIPGREP_CONFIG_PATH /Users/thosbeans/.ripgreprc
+set RIPGREP_CONFIG_PATH /Users/thornton/.ripgreprc
 
 set CSSM_API_URL "https://commerce-test.cisco.com/api/v2/ts3/ccs/software/licensing/v1/"
 
@@ -34,8 +34,8 @@ alias ...="cd ../../.."
 alias ....="cd ../../../.."
 alias l="ls -alt"
 alias cwpsql="psql -U postgres -W -h 138.68.15.91 -d cword"
-alias cw="cd /Users/thosbeans/src/cwordweb"
-alias p="cd /Users/thosbeans/programs"
+alias cw="cd /Users/thornton/src/cwordweb"
+alias p="cd /Users/thornton/programs"
 alias vim="nvim"
 # SSH aliases - use TERM=xterm-256color because remote hosts don't have xterm-kitty terminfo
 alias k8s="TERM=xterm-256color ssh -A jump -t \"ssh -t usw1464 'tmux attach || tmux new-session'\""
