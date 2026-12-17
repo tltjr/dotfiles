@@ -11,6 +11,8 @@ set PATH /Users/thornton/src/rubocop-next/exe/ $PATH
 set PATH /Users/thornton/.rbenv/bin $PATH
 set PATH /Users/thornton/go/bin $PATH
 set PATH /Users/thornton/bin/pgFormatter-5.5 $PATH
+# Haskell (ghcup: ghc, cabal, stack; cabal: installed executables)
+set PATH /Users/thornton/.cabal/bin /Users/thornton/.ghcup/bin $PATH
 
 set RIPGREP_CONFIG_PATH /Users/thornton/.ripgreprc
 

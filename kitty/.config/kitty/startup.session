@@ -1,6 +1,11 @@
 # Kitty Startup Session
 
-# Single tab: tmux session in home directory
-new_tab main
+# Tab 1: rc - tmux session with a `claude rc` window per project
+new_tab rc
 cd ~
-launch /opt/homebrew/bin/fish -l -C "tmux new-session -A -s main"
+launch /opt/homebrew/bin/fish -l /Users/thornton/.config/kitty/rc-session.fish
+
+# Tab 2: terminal - plain shell in a tmux session in home directory
+new_tab terminal
+cd ~
+launch /opt/homebrew/bin/fish -l -C "tmux new-session -A -s terminal"
